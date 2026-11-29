@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.50 2024/04/06 08:05:16 wiz Exp $
+# $NetBSD: Makefile,v 1.61 2026/11/29 13:08:06 nia Exp $
 
 DISTNAME=	dosbox-x-0.84.3
 PKGREVISION=	6
@@ -32,6 +32,12 @@ CONFIGURE_ARGS+=	--enable-sdl2
 
 .if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
 TOOL_DEPENDS+=		nasm>=2.14:../../devel/nasm
+.endif
+
+# avoid text relocations
+.if ${MACHINE_PLATFORM:MNetBSD-*-i386}
+CONFIGURE_ARGS+=	--disable-fpu-x86
+CONFIGURE_ARGS+=	--disable-dynamic-x86
 .endif
 
 .if ${MACHINE_ARCH} != "i386" && \
