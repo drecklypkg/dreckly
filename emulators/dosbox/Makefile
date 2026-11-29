@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.50 2022/09/11 12:51:31 wiz Exp $
+# $NetBSD: Makefile,v 1.54 2026/11/29 13:07:12 nia Exp $
 
 DISTNAME=	dosbox-0.74-3
 PKGNAME=	dosbox-0.74.3
@@ -22,6 +22,14 @@ CPPFLAGS.SunOS+=	-DDISABLE_JOYSTICK
 CPPFLAGS+=		-fPIC
 .endif
 LDFLAGS.SunOS+=		-lsocket
+
+.include "../../mk/bsd.fast.prefs.mk"
+
+# avoid text relocations
+.if ${MACHINE_PLATFORM:MNetBSD-*-i386}
+CONFIGURE_ARGS+=	--disable-fpu-x86
+CONFIGURE_ARGS+=	--disable-dynamic-x86
+.endif
 
 SUBST_CLASSES+=		fixme
 SUBST_STAGE.fixme=	pre-configure
