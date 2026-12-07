@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.135 2024/11/28 19:43:07 ryoon Exp $
+# $NetBSD: Makefile,v 1.154 2026/11/11 11:54:15 wiz Exp $
 
 DISTNAME=	jdk8u-${GITHUB_TAG}
 PKGNAME=	openjdk8-1.8.${GITHUB_TAG:C/.*u([0-9]+).*/\1/}
-PKGREVISION=	1
 CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_GITHUB:=battleblow/}
 MASTER_SITES+=	${MASTER_SITE_LOCAL:=openjdk7/}	# for bootstrap kits
 GITHUB_PROJECT=	jdk8u
-GITHUB_TAG=	jdk8u432-b06.1
+GITHUB_TAG=	jdk8u502-b07.1
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://openjdk.java.net/
@@ -111,7 +110,7 @@ MAKE_ENV+=	USE_GCC=1
 MAKE_ENV+=	ARCH_DATA_MODEL=${ABI:Q}
 .endif
 
-.if !empty(PKGSRC_COMPILER:Mclang)
+.if ${CC_VERSION:Mclang-*}
 CONFIGURE_ARGS+=	--with-toolchain-type=clang
 MAKE_ENV+=		USE_CLANG=true
 _WRAP_EXTRA_ARGS.CC+=	-Wno-return-type
@@ -145,6 +144,13 @@ CWRAPPERS_APPEND.cxx+=	-mstackrealign
 .else
 # GCC
 CONFIGURE_ARGS+=	--with-toolchain-type=gcc
+.  if !${CC_VERSION:Mgcc-[3-9]*}
+CWRAPPERS_APPEND.cc+=	-Wno-int-conversion
+CWRAPPERS_APPEND.cc+=	-Wno-implicit-function-declaration
+CWRAPPERS_APPEND.cc+=	-Wno-builtin-declaration-mismatch
+CWRAPPERS_APPEND.cc+=	-Wno-return-mismatch
+CWRAPPERS_APPEND.cc+=	-Wno-incompatible-pointer-types
+.  endif
 .endif
 .include "bootstrap.mk"
 

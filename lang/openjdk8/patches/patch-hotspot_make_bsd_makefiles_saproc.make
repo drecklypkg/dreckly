@@ -1,16 +1,16 @@
-$NetBSD: patch-hotspot_make_bsd_makefiles_saproc.make,v 1.2 2018/12/12 14:22:11 ryoon Exp $
+$NetBSD: patch-hotspot_make_bsd_makefiles_saproc.make,v 1.4 2026/09/03 17:12:42 jperkin Exp $
 
---- hotspot/make/bsd/makefiles/saproc.make.orig	2018-12-09 09:51:15.000000000 +0000
+--- hotspot/make/bsd/makefiles/saproc.make.orig	2026-07-23 23:26:52.000000000 +0000
 +++ hotspot/make/bsd/makefiles/saproc.make
-@@ -107,7 +107,6 @@ ifneq ($(filter-out ia64 arm zero,$(SRCA
+@@ -114,7 +114,6 @@ ifneq ($(filter-out ia64 arm zero,$(SRCA
  endif
  endif
  
 -
  ifneq ($(OS_VENDOR), Darwin)
- SA_LFLAGS = $(MAPFLAG:FILENAME=$(SAMAPFILE))
+   SA_LFLAGS = $(MAPFLAG:FILENAME=$(SAMAPFILE))
  else
-@@ -116,6 +115,8 @@ SA_LFLAGS = $(LFLAGS)
+@@ -123,6 +122,8 @@ else
  endif
  SA_LFLAGS += $(LDFLAGS_HASH_STYLE) $(EXTRA_LDFLAGS)
  
