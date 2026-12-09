@@ -150,6 +150,7 @@ CWRAPPERS_APPEND.cc+=	-Wno-implicit-function-declaration
 CWRAPPERS_APPEND.cc+=	-Wno-builtin-declaration-mismatch
 CWRAPPERS_APPEND.cc+=	-Wno-return-mismatch
 CWRAPPERS_APPEND.cc+=	-Wno-incompatible-pointer-types
+CWRAPPERS_APPEND.cxx+=	-Wno-narrowing
 .  endif
 .endif
 .include "bootstrap.mk"
