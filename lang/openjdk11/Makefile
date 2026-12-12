@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.70 2024/11/28 19:43:44 ryoon Exp $
+# $NetBSD: Makefile,v 1.93 2026/12/12 22:14:51 nia Exp $
 
 DISTNAME=	jdk11u-${GITHUB_TAG:C/\+/-/}
 PKGNAME=	openjdk11-1.${GITHUB_TAG:C/\+/./:C/jdk-([.0-9]+).*/\1/}
-PKGREVISION=	1
 CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_GITHUB:=battleblow/}
 GITHUB_PROJECT=	jdk11u
-GITHUB_TAG=	jdk-11.0.25+9-1
+GITHUB_TAG=	jdk-11.0.32+9-1
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://openjdk.java.net/
@@ -25,9 +24,13 @@ JAVA_WRAPPERS=	jar jarsigner java javac javadoc javap jcmd jconsole jdb \
 
 TOOL_DEPENDS+=		mozilla-rootcerts>=1.0.20140820nb2:../../security/mozilla-rootcerts
 
+# For alloca()
+BUILDLINK_TRANSFORM+=	opt:-std=c99:-std=gnu99
+BUILDLINK_TRANSFORM+=	opt:-std=c++11:-std=gnu++11
+
 GNU_CONFIGURE=		yes
 GNU_CONFIGURE_STRICT=	no # generates the configure script during the build
-USE_GNU_CONFIGURE_HOST=	no
+USE_GNU_CONFIGURE_TARGET=	yes
 CONFIGURE_SCRIPT=	configure
 CONFIG_SHELL=		bash
 CONFIG_SUB_OVERRIDE+=	make/autoconf/build-aux/config.sub
@@ -35,7 +38,11 @@ CONFIG_GUESS_OVERRIDE+=	make/autoconf/build-aux/config.guess
 CONFIG_SUB_OVERRIDE+=	make/autoconf/build-aux/autoconf-config.sub
 CONFIG_GUESS_OVERRIDE+=	make/autoconf/build-aux/autoconf-config.guess
 USE_LANGUAGES=		c c++
-USE_TOOLS+=		bash gmake pax pkg-config unzip:run zip:run autoconf automake
+USE_CXX_FEATURES=	c++11
+USE_TOOLS+=		bash gmake pax pkg-config autoconf automake
+# Need zip/unzip as a host tool when cross-compiling _and_ as a runtime
+# dependency in the final JVM.
+USE_TOOLS+=		zip zip:run unzip unzip:run
 UNLIMIT_RESOURCES=	datasize stacksize virtualsize cputime
 
 BUILDLINK_PASSTHRU_DIRS+=	${ALT_BOOTDIR}
@@ -44,14 +51,16 @@ BUILDLINK_PASSTHRU_DIRS+=	${ALT_BOOTDIR}
 BOOT_JVMARGS=	-XX:+UnlockDiagnosticVMOptions \
 		-XX:-UseSemaphoreGCThreadsSynchronization
 
-CONFIGURE_ARGS+=	--prefix=${PREFIX:Q}
-CONFIGURE_ARGS+=	--openjdk-target=${MACHINE_GNU_PLATFORM:Q}
+# ${WRKSRC}/doc/building.mk explicitly states that its Makefiles are unsafe
+# to use -j.  Disable it and configure ourselves via configure arguments.
+MAKE_JOBS_METHOD=	manual
+
 CONFIGURE_ARGS+=	--with-boot-jdk=${ALT_BOOTDIR}
 CONFIGURE_ARGS+=	--with-boot-jdk-jvmargs=${BOOT_JVMARGS:Q}
 CONFIGURE_ARGS+=	--with-zlib=system
 CONFIGURE_ARGS+=	--with-giflib=bundled
 CONFIGURE_ARGS+=	--with-lcms=bundled
-CONFIGURE_ARGS+=	--with-cups-include=${BUILDLINK_PREFIX.libcups}/include
+CONFIGURE_ARGS+=	--with-cups-include=${BUILDLINK_DIR}/include
 CONFIGURE_ARGS+=	--with-freetype=system
 CONFIGURE_ARGS+=	--with-freetype-lib=${BUILDLINK_PREFIX.freetype2}/lib
 CONFIGURE_ARGS+=	--with-freetype-include=${BUILDLINK_PREFIX.freetype2}/include
@@ -60,7 +69,7 @@ CONFIGURE_ARGS+=	--with-num-cores=${MAKE_JOBS:U1}
 CONFIGURE_ARGS+=	--disable-precompiled-headers
 CONFIGURE_ARGS+=	--disable-ccache
 CONFIGURE_ARGS+=	--disable-javac-server
-CONFIGURE_ARGS+=	--with-extra-ldflags="${COMPILER_RPATH_FLAG}${X11BASE}/lib"
+CONFIGURE_ARGS+=	--with-extra-ldflags="${COMPILER_RPATH_FLAG}${X11BASE}/lib ${LDFLAGS}"
 CONFIGURE_ARGS+=	--with-extra-cflags=${CFLAGS:Q}
 CONFIGURE_ARGS+=	--with-extra-cxxflags=${CXXFLAGS:Q}
 CONFIGURE_ARGS+=	--disable-warnings-as-errors
@@ -86,6 +95,20 @@ BUILDLINK_PASSTHRU_RPATHDIRS+=	${PREFIX}/java/${JAVA_NAME}/lib/server
 WRKSRC=				${WRKDIR}/${DISTNAME}
 
 .include "../../mk/compiler.mk"
+
+.if !empty(CROSS_DESTDIR)
+CONFIGURE_ARGS+=	--with-sysroot=${CROSS_DESTDIR:Q}
+CONFIGURE_ARGS+=	--with-toolchain-path=${TOOLDIR:Q}
+
+# Cross compiling, but also need a host toolchain in the build process.
+TOOL_DEPENDS+=		libffi-[0-9]*:../../devel/libffi
+
+# It is intentional to use CONFIGURE_ARGS instead of CONFIGURE_ENV here.
+CONFIGURE_ARGS+=	BUILD_CC="${NATIVE_CC} -I${TOOLBASE}/include -L${TOOLBASE}/lib ${COMPILER_RPATH_FLAG}${TOOLBASE}/lib"
+CONFIGURE_ARGS+=	BUILD_CXX="${NATIVE_CXX} -I${TOOLBASE}/include -L${TOOLBASE}/lib ${COMPILER_RPATH_FLAG}${TOOLBASE}/lib"
+CONFIGURE_ARGS+=	BUILD_AR="${NATIVE_AR}"
+CONFIGURE_ARGS+=	BUILD_STRIP="${NATIVE_STRIP}"
+.endif
 
 .if !empty(PKGSRC_COMPILER:Mclang)
 CONFIGURE_ARGS+=	--with-toolchain-type=clang
@@ -146,6 +169,9 @@ PLIST.jvmci=			yes
 PLIST.internal_vm_compiler=	yes
 PLIST.jvmci=			yes
 .endif
+.if ${MACHINE_ARCH} == "sparc64"
+PLIST.jvmci=			yes
+.endif
 
 .if ${OPSYS} == "NetBSD"
 TOOLS_PLATFORM.unzip=
@@ -161,8 +187,9 @@ post-extract:
 pre-configure: ${WRKDIR}/cacerts.out
 
 ${WRKDIR}/cacerts.out:
+	# TODO: teach tools framework about mozilla-rootcerts
 	mkdir ${WRKDIR}/cacerts && cd ${WRKDIR}/cacerts && 		\
-		${PREFIX}/sbin/mozilla-rootcerts extract
+		${TOOLBASE}/sbin/mozilla-rootcerts extract
 	${_ULIMIT_CMD} for cert in ${WRKDIR}/cacerts/*.pem; do				\
 		${INFO_MSG} "Importing $$cert" &&			\
 		 ${SETENV} ${CONFIGURE_ENV} LC_ALL=C			\
