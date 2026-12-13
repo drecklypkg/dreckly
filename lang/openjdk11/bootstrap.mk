@@ -47,8 +47,8 @@ EXTRACT_ONLY+=			${BOOT.nb8-earmv6hf}
 .endif
 
 ONLY_FOR_PLATFORM+=		NetBSD-*-sparc64
-BOOT.nb9-sparc64=		bootstrap-jdk-1.11.0.32.9-netbsd-9-sparc64-20261212.tar.gz
-SITES.${BOOT.nb9-sparc64}=	https://ftp.NetBSD.org/pub/pkgsrc/misc/nia/jdk/
+BOOT.nb9-sparc64=		bootstrap-jdk-1.11.0.32.9-netbsd-9-sparc64-20261213.tar.gz
+SITES.${BOOT.nb9-sparc64}=	https://cdn.NetBSD.org/pub/pkgsrc/misc/nia/jdk/
 .if !empty(MACHINE_PLATFORM:MNetBSD-*-sparc64) || make(distinfo)
 DISTFILES+=			${BOOT.nb9-sparc64}
 EXTRACT_ONLY+=			${BOOT.nb9-sparc64}
