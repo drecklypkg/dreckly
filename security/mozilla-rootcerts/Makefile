@@ -1,7 +1,9 @@
-# $NetBSD: Makefile,v 1.58 2024/12/07 11:18:30 wiz Exp $
+# $NetBSD: Makefile,v 1.68 2026/10/20 22:59:05 nia Exp $
+#
+# Please also update the dependency pattern in mozilla-rootcerts-openssl
+# and bump its version when updating this package.
 
 DISTNAME=	mozilla-rootcerts-1.1.${CERTDATA_DATE}
-PKGREVISION=	3
 CATEGORIES=	security
 MASTER_SITES=	-https://hg.mozilla.org/mozilla-central/raw-file/${CERTDATA_COMMIT}/security/nss/lib/ckfw/builtins/certdata.txt
 EXTRACT_SUFX=	# empty
@@ -14,8 +16,12 @@ LICENSE=	mpl-2.0
 
 USE_TOOLS=	awk:run echo:run expr:run ln:run ls:run openssl:run rm:run mkdir:run
 
-CERTDATA_DATE=		20241118
-CERTDATA_COMMIT=	fc857d1685f9cd017a2cf656a52d871b02a4cc89
+# This must be kept in sync with security/mozilla-rootcerts-openssl
+# https://hg-edge.mozilla.org/mozilla-central/log/tip/security/nss/lib/ckfw/builtins/certdata.txt
+# 'created' date
+CERTDATA_DATE=		20260908
+# 'git commit hash'
+CERTDATA_COMMIT=	2cdbc69c6d239e6a406bf607f8d6fc1c0bd9af6c
 CERTDATA=		certdata-${CERTDATA_DATE}.txt
 
 WRKSRC=		${WRKDIR}
@@ -60,6 +66,6 @@ do-install:
 		${DESTDIR}${PREFIX}/sbin/mozilla-rootcerts
 	${INSTALL_DATA} ${WRKSRC}/certdata.txt ${DESTDIR}${DATADIR}/certdata.txt
 	${INSTALL_DATA} ${WRKSRC}/cacert.pem ${DESTDIR}${DATADIR}/cacert.pem
-	${INSTALL_DATA} files/gnupg2 ${DESTDIR}/${PREFIX}/share/doc/${PKGBASE}
+	${INSTALL_DATA} files/gnupg2 ${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 
 .include "../../mk/bsd.pkg.mk"
