@@ -208,7 +208,6 @@ SUBDIR+=	ruby-tzinfo
 SUBDIR+=	ruby-tzinfo-data
 SUBDIR+=	ruby-tzinfo1
 SUBDIR+=	rusti-cal
-SUBDIR+=	saturn-cli
 SUBDIR+=	saytime
 SUBDIR+=	sunclock
 SUBDIR+=	swisswatch

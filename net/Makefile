@@ -52,7 +52,6 @@ SUBDIR+=	bmon
 SUBDIR+=	bombadillo
 SUBDIR+=	bounce
 SUBDIR+=	bridged
-SUBDIR+=	bropages
 SUBDIR+=	bsddip
 SUBDIR+=	btget
 SUBDIR+=	btpd
