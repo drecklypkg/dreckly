@@ -189,6 +189,7 @@ SUBDIR+=	py-keystone
 SUBDIR+=	py-unicorn
 SUBDIR+=	qemu
 SUBDIR+=	qemu7
+SUBDIR+=	qemu10
 SUBDIR+=	quasi88
 SUBDIR+=	raine
 SUBDIR+=	realboy
