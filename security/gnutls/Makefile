@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.276 2026/05/14 16:41:59 ryoon Exp $
+# $NetBSD: Makefile,v 1.278 2026/11/19 03:22:19 wiz Exp $
 
-DISTNAME=	gnutls-3.8.13
+DISTNAME=	gnutls-3.8.14
 CATEGORIES=	security devel
 MASTER_SITES=	${MASTER_SITE_GNUPG:=gnutls/v${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
