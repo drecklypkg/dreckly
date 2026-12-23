@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.69 2024/11/16 12:05:51 wiz Exp $
+# $NetBSD: Makefile,v 1.73 2026/10/28 21:58:18 wiz Exp $
 
-DISTNAME=	MIME-tools-5.515
+DISTNAME=	MIME-tools-5.522
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
-CATEGORIES=	perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MIME/}
+CATEGORIES=	mail perl5
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/D/DS/DSKOLL/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://metacpan.org/release/MIME-tools
