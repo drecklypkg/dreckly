@@ -124,15 +124,10 @@ UE_ARCHS+=		x86_64 xtensa xtensaeb
 .if ${OPSYS} == "NetBSD"
 PLIST.ga=		yes
 PLIST.nbd=		yes
-.  if !exists(/usr/include/machine/trap.h)	\
-	|| "1"=="1"	# XXX usermode emulation is broken
 CONFIGURE_ARGS+=	--disable-bsd-user
-.  else
+.elif ${OPSYS} == "FreeBSD"
+USER_EMUL=		i386 x86_64 aarch64 arm riscv64
 CONFIGURE_ARGS+=	--enable-bsd-user
-USER_EMUL=		i386 x86_64
-.  endif
-.elif ${OPSYS:M*BSD} || ${OPSYS} == "DragonFly"
-USER_EMUL=		i386 x86_64
 PLIST.ga=		yes
 PLIST.nbd=		yes
 .elif ${OPSYS} == "Darwin"
