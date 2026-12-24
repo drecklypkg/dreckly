@@ -1,5 +1,5 @@
-$NetBSD: distinfo,v 1.13 2023/11/22 18:32:47 schmonz Exp $
+$NetBSD: distinfo,v 1.15 2026/10/22 11:06:23 adam Exp $
 
-BLAKE2s (brotli/brotli-1.1.0.tar.gz) = f796b0a4446cbe78268722cd2db372315138d98471096697abb442b89ccf957e
-SHA512 (brotli/brotli-1.1.0.tar.gz) = 6eb280d10d8e1b43d22d00fa535435923c22ce8448709419d676ff47d4a644102ea04f488fc65a179c6c09fee12380992e9335bad8dfebd5d1f20908d10849d9
-Size (brotli/brotli-1.1.0.tar.gz) = 511969 bytes
+BLAKE2s (brotli/brotli-1.2.1.tar.gz) = 7c6c062da704c44957758639e20aa1fc2c96c7377d21c41a6b62b837c2c6e67e
+SHA512 (brotli/brotli-1.2.1.tar.gz) = 460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69
+Size (brotli/brotli-1.2.1.tar.gz) = 646598 bytes
