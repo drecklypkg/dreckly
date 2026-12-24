@@ -14,6 +14,11 @@ LICENSE=	mit
 
 USE_LANGUAGES=	c c++
 
+# Assumes the compiler defaults to c99 mode:
+# error: 'for' loop initial declarations are only allowed in C99 mode
+# gnu99 chosen for safety as the GCC/Clang default.
+FORCE_C_STD=	gnu99
+
 PKGCONFIG_OVERRIDE+=	scripts/libbrotlicommon.pc.in
 PKGCONFIG_OVERRIDE+=	scripts/libbrotlidec.pc.in
 PKGCONFIG_OVERRIDE+=	scripts/libbrotlienc.pc.in
