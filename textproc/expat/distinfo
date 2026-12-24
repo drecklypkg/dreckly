@@ -4,3 +4,4 @@ BLAKE2s (expat-2.11.0.tar.gz) = 873ea4f3c32a36859ff990d124f5c160b875e66c239464ec
 SHA512 (expat-2.11.0.tar.gz) = 4c74192969a073b152e8779dbfb624300ffcacec5b040c59e4da50c0a72a591d2ea70ef8824c593c73130bddd5eef0a5c85c2548163f38964cd1bd44328d6957
 Size (expat-2.11.0.tar.gz) = 892738 bytes
 SHA1 (patch-lib_expat__external.h) = 550db9b2a0604f6047b1f47d6fb1a347e5443c8b
+SHA1 (patch-xmlwf_xmlwf.c) = e417814b1f94601eb56b0796a5028e0fa5423cf6
