@@ -158,7 +158,7 @@ post-install:
 	${RM} -rf ${DESTDIR}${PREFIX}/share/idl
 .if ${PM_BIG_ENDIAN:tl} != "no"
 	${INSTALL_DATA} ${WRKDIR}/icudt${ICU_MAJOR}b.dat \
-	    ${DESTDIR}${PREFIX}/lib/${PKGNAME_NOREV}/
+	    ${DESTDIR}${PREFIX}/lib/basilisk-52.9.0/
 .endif
 	${RM} -rf ${DESTDIR}${PREFIX}/lib/*-devel*
 	${RM} -rf ${DESTDIR}${PREFIX}/lib/basilisk-devel-${PKGVERSION_NOREV}
