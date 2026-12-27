@@ -111,7 +111,7 @@ DEPENDS+=	mit-krb5-[0-9]*:../../security/mit-krb5
 #
 DEPENDS+=	gd-[0-9]*:../../graphics/gd
 DEPENDS+=	${PYPKGPREFIX}-pspdfutils-[0-9]*:../../print/py-pspdfutils
-DEPENDS+=	qemu-[0-9]*:../../emulators/qemu
+DEPENDS+=	qemu-[0-9]*:../../emulators/qemu10
 DEPENDS+=	gnuplot-[0-9]*:../../graphics/gnuplot
 DEPENDS+=	${PYPKGPREFIX}-matplotlib-[0-9]*:../../graphics/py-matplotlib
 .include "../../graphics/librsvg/available.mk"

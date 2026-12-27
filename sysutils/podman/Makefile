@@ -17,7 +17,7 @@ USE_TOOLS+=	gmake gsed
 .include "../../lang/go/version.mk"
 
 TOOL_DEPENDS+=	${GO_PACKAGE_DEP}
-DEPENDS+=	qemu-[0-9]*:../../emulators/qemu
+DEPENDS+=	qemu-[0-9]*:../../emulators/qemu10
 DEPENDS+=	gvproxy-[0-9]*:../../net/gvproxy
 
 post-extract:

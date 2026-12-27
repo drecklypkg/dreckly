@@ -21,7 +21,7 @@ DEPENDS+=	gxemul>=0:../../emulators/gxemul
 .endif
 
 .if !empty(PKG_OPTIONS:Mqemu)
-DEPENDS+=	qemu>=3:../../emulators/qemu
+DEPENDS+=	qemu>=3:../../emulators/qemu10
 .endif
 
 # Pick open-simh as the mainstream approach, but anita does not have a

@@ -11,7 +11,7 @@ COMMENT=	Framework for running NetBSD builds and tests
 LICENSE=	isc
 
 DEPENDS+=	${PYPKGPREFIX}-anita-[0-9]*:../../misc/py-anita
-DEPENDS+=	qemu-[0-9]*:../../emulators/qemu
+DEPENDS+=	qemu-[0-9]*:../../emulators/qemu10
 DEPENDS+=	rsync-[0-9]*:../../net/rsync
 DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
 DEPENDS+=	${PYPKGPREFIX}-matplotlib-[0-9]*:../../graphics/py-matplotlib
