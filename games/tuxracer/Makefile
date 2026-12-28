@@ -22,6 +22,11 @@ USE_LANGUAGES=		c c++
 
 USE_TOOLS+=	pax
 
+.include "../../mk/compiler.mk"
+.if !${CC_VERSION:Mgcc-[3456789]*}
+CFLAGS+=		-Wno-incompatible-pointer-types
+.endif
+
 INSTALLATION_DIRS=	share/doc/tuxracer share/examples/tuxracer \
 			share/tuxracer
 
